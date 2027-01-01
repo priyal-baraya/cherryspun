@@ -1,0 +1,92 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { rupees } from "@/lib/format";
+import { goesWith } from "@/lib/pairing";
+import { PIECES } from "@/lib/pieces";
+import { useShopper } from "@/lib/shopper";
+import type { PieceType } from "@/lib/types";
+import { PieceCard } from "./PieceCard";
+
+const MISSING: Record<PieceType, string> = { top: "a top", bottom: "a bottom", extra: "a bag or scarf" };
+
+/** The shopper's own look, or one a friend sent them as a link. */
+export function LookView({ sharedIds }: { sharedIds: string[] }) {
+  const { picks, togglePick, addPicks, fit } = useShopper();
+  const router = useRouter();
+  const [message, setMessage] = useState("");
+
+  const shared = PIECES.filter((p) => sharedIds.includes(p.id));
+  const isShared = shared.length > 0;
+  const pieces = isShared ? shared : PIECES.filter((p) => picks.includes(p.id));
+  const total = rupees(pieces.reduce((sum, p) => sum + p.price, 0));
+
+  const missing = (Object.keys(MISSING) as PieceType[]).filter((type) => !pieces.some((p) => p.type === type));
+  const newest = PIECES.find((p) => p.id === picks.at(-1));
+  const ideas = !isShared && newest ? goesWith(newest, PIECES).filter((p) => missing.includes(p.type)) : [];
+
+  async function share() {
+    const url = `${location.origin}/look?pieces=${pieces.map((p) => p.id).join(",")}`;
+    try {
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: "My look", url });
+      else {
+        await navigator.clipboard.writeText(url);
+        setMessage("Link copied.");
+      }
+    } catch (error) {
+      // Closing the phone's share menu isn't a problem. Anything else is.
+      if (!(error instanceof DOMException && error.name === "AbortError")) setMessage(`Copy this link: ${url}`);
+    }
+  }
+
+  const card = (piece: (typeof PIECES)[number]) => (
+    <PieceCard key={piece.id} piece={piece} fit={fit} picked={picks.includes(piece.id)} onToggle={() => togglePick(piece.id)} />
+  );
+
+  if (pieces.length === 0) {
+    return (
+      <main className="look">
+        <h1 className="title">Your look</h1>
+        <p className="lead">Nothing here yet. Tap + on any piece and it&apos;s saved here, even if you close the page.</p>
+        <Link href="/" className="button primary">Find pieces</Link>
+      </main>
+    );
+  }
+
+  return (
+    <main className="look">
+      <div className="look-top">
+        <div>
+          <h1 className="title">{isShared ? "A look for you" : "Your look"}</h1>
+          <p>{pieces.length} {pieces.length === 1 ? "piece" : "pieces"}, <strong>{total}</strong></p>
+        </div>
+        {isShared ? (
+          <button
+            type="button"
+            className="button primary"
+            onClick={() => {
+              addPicks(shared.map((p) => p.id));
+              router.push("/look");
+            }}
+          >
+            Save to my look
+          </button>
+        ) : (
+          <button type="button" className="button primary" onClick={share}>Share this look</button>
+        )}
+      </div>
+      <p className="note" role="status">{message}</p>
+      <h2 className="visually-hidden">Pieces in this look</h2>
+      <div className="grid">{pieces.map(card)}</div>
+
+      {ideas.length > 0 && (
+        <section aria-labelledby="ideas-title">
+          <h2 id="ideas-title" className="section-title">Still needs {missing.map((type) => MISSING[type]).join(" and ")}</h2>
+          <div className="grid">{ideas.map(card)}</div>
+        </section>
+      )}
+    </main>
+  );
+}
