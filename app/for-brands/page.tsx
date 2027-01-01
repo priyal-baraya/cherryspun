@@ -27,22 +27,25 @@ const TERMS = [
 
 export default function ForBrands() {
   const example = PIECES.find((p) => p.id === "cherry-slip-skirt")!;
+  const blend = PIECES.find((p) => p.id === "pink-mini-bag")!;
   return (
     <>
-      <SiteHeader />
-      <main className="brands">
+      <SiteHeader current="brands" />
+      <main id="main" className="brands">
         <section className="brands-top">
-          <div>
+          <div className="brands-pitch">
             <h1 className="display">Show your linen, cotton and silk to people looking for it</h1>
-            <p className="lead">
-              {SITE_NAME} helps women in India find clothes by vibe, fabric and fit. We&apos;re inviting small womenswear brands to be
-              the first ones on it.
-            </p>
-            {CONTACT_EMAIL ? (
-              <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Our pieces on ${SITE_NAME}`)}`} className="button primary">Email us about your pieces</a>
-            ) : (
-              <p className="strong">To join, reply to the message we sent you.</p>
-            )}
+            <div>
+              <p className="lead">
+                {SITE_NAME} helps women in India find clothes by mood, fabric and fit. We&apos;re inviting small womenswear brands to be
+                the first ones on it.
+              </p>
+              {CONTACT_EMAIL ? (
+                <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Our pieces on ${SITE_NAME}`)}`} className="button primary">Email us about your pieces</a>
+              ) : (
+                <p className="strong">To join, reply to the message we sent you.</p>
+              )}
+            </div>
           </div>
           <div className="brands-example">
             <PieceArt piece={example} />
@@ -50,14 +53,14 @@ export default function ForBrands() {
           </div>
         </section>
 
-        <section aria-labelledby="terms-title">
+        <section aria-labelledby="terms-title" className="brands-terms">
           <h2 id="terms-title" className="section-title">How it works for you</h2>
           <dl className="facts">
             {TERMS.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}
           </dl>
         </section>
 
-        <section aria-labelledby="needs-title">
+        <section aria-labelledby="needs-title" className="brands-needs">
           <h2 id="needs-title" className="section-title">What we need for each piece</h2>
           <dl className="facts">
             {NEEDS.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}
@@ -66,11 +69,15 @@ export default function ForBrands() {
         </section>
 
         <section aria-labelledby="fabric-title" className="brands-fabric">
-          <h2 id="fabric-title" className="section-title">You don&apos;t have to be 100% natural</h2>
-          <p className="lead">
-            We check each piece, not the whole brand. If you also sell polyester, we can still show your cotton, linen, silk, wool and
-            hemp. A piece needs at least 60% natural fibre to appear.
-          </p>
+          <PieceArt piece={blend} />
+          <div>
+            <h2 id="fabric-title" className="section-title">You don&apos;t have to be 100% natural</h2>
+            <p className="lead">
+              We check each piece, not the whole brand. If you also sell polyester, we can still show your cotton, linen, silk, wool and
+              hemp. A piece needs at least 60% natural fibre to appear.
+            </p>
+            <FabricLabel piece={blend} />
+          </div>
         </section>
       </main>
       <SiteFooter />

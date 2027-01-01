@@ -34,14 +34,14 @@ export default function Home({ searchParams }: Props) {
     <>
       <div className="home-top">
         <SiteHeader />
-        <main>
+        <main id="main">
           <Suspense fallback={<VibeForm initial={parseQuery({})} />}>
             <FilledForm searchParams={searchParams} />
           </Suspense>
         </main>
         <ul className="window">
-          {WINDOW.map((p) => (
-            <li key={p.id}><Link href={`/piece/${p.id}`} aria-label={p.name}><PieceArt piece={p} /></Link></li>
+          {WINDOW.map((p, place) => (
+            <li key={p.id} style={{ "--place": place } as React.CSSProperties}><Link href={`/piece/${p.id}`} aria-label={p.name}><PieceArt piece={p} /></Link></li>
           ))}
         </ul>
       </div>

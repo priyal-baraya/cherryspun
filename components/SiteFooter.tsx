@@ -17,7 +17,7 @@ export function SiteFooter() {
       <p className="small site-footer-note">
         This site is being tested with sample pieces, so the brands, prices and sizes are made up. Once real brands join,
         we may earn a commission when you buy. That never changes the order of pieces.
-        To understand a vibe, we may send the words you type to an AI service. We never send your size or measurements.
+        To understand a mood, we may send the words you type to an AI service. We never send your size or measurements.
       </p>
     </footer>
   );

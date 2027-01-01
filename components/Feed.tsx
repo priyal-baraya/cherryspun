@@ -50,7 +50,7 @@ export function Feed({ query, result }: { query: Query; result: SearchResult }) 
   else if (shown.length === 0) notes.push("Nothing here in your size yet.");
   else if (hidden > 0) notes.push(`${hidden} ${hidden === 1 ? "piece" : "pieces"} hidden, not available in your size.`);
 
-  const fibreText = query.fibre === "100" ? "100% natural fibre" : `At least ${query.fibre}% natural fibre`;
+  const fibreText = query.fibre === "100" ? "100% natural" : `At least ${query.fibre}% natural`;
   const priceText = query.price === "any" ? "any price" : `up to ${rupees(Number(query.price))} each`;
   const fitText = !fit
     ? "Show only what fits me"
@@ -64,13 +64,13 @@ export function Feed({ query, result }: { query: Query; result: SearchResult }) 
   return (
     <div className="feed">
       <SiteHeader query={query} />
-      <main>
+      <main id="main">
         <h1 className="title">{query.vibe}</h1>
         {result.understood ? (
           <p className="reading">We read this as {result.reading}.</p>
         ) : (
           <div className="reading">
-            <p>We don&apos;t know this vibe yet, so here&apos;s everything in your range. Which feeling is closest?</p>
+            <p>We don&apos;t know this mood yet, so here&apos;s everything in your range. Which feeling is closest?</p>
             <div className="moods">
               {MOODS.map((mood) => (
                 <Link key={mood} href={{ pathname: "/feed", query: { ...query, vibe: withMood(query.vibe, mood) } }} className="choice">{mood}</Link>
@@ -80,7 +80,7 @@ export function Feed({ query, result }: { query: Query; result: SearchResult }) 
         )}
         <div className="row feed-summary">
           <p className="small">{fibreText}, {priceText}</p>
-          <Link href={{ pathname: "/", query }} className="link small" aria-label="Change vibe, fibre or price">Change</Link>
+          <Link href={{ pathname: "/", query }} className="link small" aria-label="Change mood, fibre or price">Change</Link>
         </div>
 
         <div className="toolbar">

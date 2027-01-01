@@ -10,6 +10,9 @@ import { useShopper } from "@/lib/shopper";
 import type { PieceType } from "@/lib/types";
 import { PieceCard } from "./PieceCard";
 
+// One of each type, for a look with nothing in it yet.
+const FIRST_PICKS = (["dress", "top", "bottom", "extra"] as const).flatMap((type) => PIECES.find((p) => p.type === type) ?? []);
+
 /** Such as "a bottom and a bag or scarf". */
 function needs(missing: PieceType[]): string {
   if (missing.includes("dress")) return "a dress, or a top and a bottom";
@@ -52,16 +55,20 @@ export function LookView({ sharedIds }: { sharedIds: string[] }) {
 
   if (pieces.length === 0) {
     return (
-      <main className="look">
+      <main id="main" className="look">
         <h1 className="title">Your look</h1>
         <p className="lead">Nothing here yet. Tap + on any piece and it&apos;s saved here, even if you close the page.</p>
         <Link href="/" className="button primary">Find pieces</Link>
+        <section aria-labelledby="start-title">
+          <h2 id="start-title" className="section-title">Or start with one of these</h2>
+          <div className="grid">{FIRST_PICKS.map(card)}</div>
+        </section>
       </main>
     );
   }
 
   return (
-    <main className="look">
+    <main id="main" className="look">
       <div className="look-top">
         <div>
           <h1 className="title">{isShared ? "A look for you" : "Your look"}</h1>

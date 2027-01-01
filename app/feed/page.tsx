@@ -25,10 +25,25 @@ async function Results({ searchParams }: Props) {
   return <Feed key={JSON.stringify(query)} query={query} result={search(PIECES, query, profile)} />;
 }
 
+// Holds the shape of the page while the vibe is being read.
+function Loading() {
+  return (
+    <div className="feed">
+      <SiteHeader />
+      <main id="main">
+        <p className="title" role="status">Finding pieces…</p>
+        <div className="grid loading" aria-hidden="true">
+          {Array.from({ length: 8 }, (_, i) => <div key={i} className="art" />)}
+        </div>
+      </main>
+    </div>
+  );
+}
+
 export default function FeedPage({ searchParams }: Props) {
   return (
     <>
-      <Suspense fallback={<div className="feed"><SiteHeader /><p className="loading" role="status">Finding pieces…</p></div>}>
+      <Suspense fallback={<Loading />}>
         <Results searchParams={searchParams} />
       </Suspense>
       <SiteFooter />

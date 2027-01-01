@@ -33,9 +33,9 @@ export function PieceDetail({ piece, pairs }: { piece: Piece; pairs: Piece[] }) 
   if (match === undefined && !size) advice.push("Sizes differ between brands. Add yours and we'll check this one.");
 
   return (
-    <main className="piece">
+    <main id="main" className="piece">
       <Link href={lastSearch ? { pathname: "/feed", query: lastSearch } : "/"} className="link back">
-        <Icon name="back" /> {lastSearch ? lastSearch.vibe : "Find clothes by vibe"}
+        <Icon name="back" /> {lastSearch ? lastSearch.vibe : "Find clothes by mood"}
       </Link>
 
       <div className="piece-top">

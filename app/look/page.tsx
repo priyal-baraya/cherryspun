@@ -16,8 +16,8 @@ async function Look({ searchParams }: Props) {
 export default function LookPage({ searchParams }: Props) {
   return (
     <>
-      <SiteHeader />
-      <Suspense fallback={<main className="look"><p role="status">Loading your look…</p></main>}>
+      <SiteHeader current="look" />
+      <Suspense fallback={<main id="main" className="look"><p role="status">Loading your look…</p></main>}>
         <Look searchParams={searchParams} />
       </Suspense>
       <SiteFooter />

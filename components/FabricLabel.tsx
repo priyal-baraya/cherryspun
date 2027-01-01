@@ -15,7 +15,7 @@ export function FabricLabel({ piece }: { piece: Piece }) {
   const feel = main && FEEL[main.name];
   return (
     <div className="fabric-label">
-      <strong>{fibreLabel(piece)}</strong>
+      <strong className="fibres">{fibreLabel(piece)}</strong>
       <span className="small">{feel ? `${feel} ` : ""}Fabric details come from the brand&apos;s label.</span>
     </div>
   );

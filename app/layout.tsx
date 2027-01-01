@@ -18,7 +18,10 @@ export const viewport: Viewport = { themeColor: "#45102E" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" className={newsreader.variable}>
-      <body>{children}</body>
+      <body>
+        <a href="#main" className="skip-link">Skip to the main part</a>
+        {children}
+      </body>
     </html>
   );
 }

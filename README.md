@@ -2,11 +2,11 @@
 
 Cute fits, natural fabrics.
 
-Type a vibe ("70s Bombay, record shop date") and get a feed of natural-fibre pieces that match it, filtered by price and by your size in each brand.
+Type a mood ("70s Bombay, record shop date") and get a feed of natural-fibre pieces that match it, filtered by price and by your size in each brand.
 
 **Status:** first working version, using made-up sample pieces.
 
-![The Cherryspun home page: a vibe search box above a row of sample pieces](docs/home.png)
+![The Cherryspun home page: a mood search box above a row of sample pieces](docs/home.png)
 
 Searching "Lana Del Rey":
 
@@ -23,7 +23,7 @@ Then open http://localhost:3000. Run the tests with `npm test`.
 
 ## Turn on AI matching
 
-The site works without this. AI helps with vibes the word list doesn't know, like "mermaid".
+The site works without this. AI helps with moods the word list doesn't know, like "mermaid".
 
 1. Make a free account at https://console.groq.com and create an API key. You don't need to add a card.
 2. Copy `.env.example` to a new file called `.env.local`, and paste the key after `GROQ_API_KEY=`.
@@ -54,10 +54,10 @@ Brand files stay out of Git. `data/imported.json` doesn't, so don't commit it un
 
 | Path | What it does |
 |---|---|
-| `lib/vibe.ts` | The word list: turns a vibe into tags and scores each piece |
-| `lib/vibe-ai.ts` | Asks AI about vibes the word list doesn't fully know |
-| `eval/` | 30 test vibes that compare the word list with AI |
-| `lib/search.ts` | Applies the fibre and price limits, then ranks by vibe |
+| `lib/vibe.ts` | The word list: turns a mood into tags and scores each piece |
+| `lib/vibe-ai.ts` | Asks AI about moods the word list doesn't fully know |
+| `eval/` | 30 test moods that compare the word list with AI |
+| `lib/search.ts` | Applies the fibre and price limits, then ranks by mood |
 | `lib/fit.ts` | Works out your size from each brand's chart |
 | `lib/fibre.ts` | Adds up the natural fibre in a piece |
 | `lib/pieces.ts` | The sample catalogue, plus any imported pieces |

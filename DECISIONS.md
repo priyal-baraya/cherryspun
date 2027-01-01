@@ -1,6 +1,6 @@
 # Decisions
 
-## 1. Vibe matching starts with a dictionary, not AI
+## 1. Mood matching starts with a dictionary, not AI
 Each known word points to tags such as `romantic` or `retro`, and pieces are ranked by how many of those tags they share. It's free, instant and easy to test, and it gives us a score that an AI version has to beat.
 
 **Limits:** it only knows the words we wrote, and it can't understand "not too formal". When it recognises nothing, the app says so and shows everything. Decision 11 covers how AI helps.
@@ -26,26 +26,26 @@ The first version split the home page in half and kept filters in a left column.
 ## 8. The Buy button stays off until a piece has a real shop link
 Sample pieces say there's no shop to open yet. When a link exists, the commission note sits right beside the button, and the link is marked as sponsored.
 
-## 9. The site says how it read a vibe
-Results show a line such as "We read this as brown, polished and moody". If it doesn't know the vibe, it says so and offers six feelings to choose from.
+## 9. The site says how it read a mood
+Results show a line such as "We read this as brown, polished and moody". If it doesn't know the mood, it says so and offers six feelings to choose from.
 
-**How good is the word list?** On 30 new vibes that weren't used to write it, it knew 10. That is the score an AI version has to beat. The list: Notting Hill bookstore, Phoebe Buffay, Kabir Singh's girlfriend, mermaid, whimsigoth, tenniscore, Sunday brunch in Bandra, long drive, ice cream date, Lana Del Rey, Bollywood heroine 90s, meeting his parents, farewell party, studying at 2am, fairy, cowboy, vanilla girl, tomato girl summer, thrift store, Phoebe Bridgers concert, house party, temple visit, train journey, cherry blossom, Kal Ho Naa Ho, Aisha movie, Sonam Kapoor, lazy weekend, Hogwarts library, mob wife.
+**How good is the word list?** On 30 new moods that weren't used to write it, it knew 10. That is the score an AI version has to beat. The list: Notting Hill bookstore, Phoebe Buffay, Kabir Singh's girlfriend, mermaid, whimsigoth, tenniscore, Sunday brunch in Bandra, long drive, ice cream date, Lana Del Rey, Bollywood heroine 90s, meeting his parents, farewell party, studying at 2am, fairy, cowboy, vanilla girl, tomato girl summer, thrift store, Phoebe Bridgers concert, house party, temple visit, train journey, cherry blossom, Kal Ho Naa Ho, Aisha movie, Sonam Kapoor, lazy weekend, Hogwarts library, mob wife.
 
 ## 10. Picks and measurements stay in the shopper's browser
 They survive a refresh without an account, and nothing is sent to us. A shared look only puts the pieces in the link, never the shopper's size.
 
-## 11. AI reads only the vibes the word list can't
+## 11. AI reads only the moods the word list can't
 The AI returns the same tags and weights as the word list, so ranking works the same way and is still easy to explain. It never picks clothes or states facts about them.
 
-**Keeping it free:** we use Groq's free plan, which listed about 100 requests a day when we checked on 1 January 2027. Vibes the list fully knows never go to AI. Answers are remembered until the site restarts, and each running copy of the site sends at most 90 new vibes a day. Past the limit, shoppers get the word list. We skipped Google's free Gemini plan because its terms rule out sites that under-18s are likely to use.
+**Keeping it free:** we use Groq's free plan, which listed about 100 requests a day when we checked on 1 January 2027. Moods the list fully knows never go to AI. Answers are remembered until the site restarts, and each running copy of the site sends at most 90 new moods a day. Past the limit, shoppers get the word list. We skipped Google's free Gemini plan because its terms rule out sites that under-18s are likely to use.
 
 **When AI fails:** the word list answers instead. We wait 6 seconds at most, then skip AI for a minute so other shoppers don't wait too.
 
-**Privacy:** only the typed vibe is sent, never size, measurements or picks. The footer says so.
+**Privacy:** only the typed mood is sent, never size, measurements or picks. The footer says so.
 
-**Is it better?** Yes. On 1 January 2027, `npm run compare` ran the 30 vibes from decision 9 through both: the word list passed 10 and AI passed 29. AI typically took 0.6 seconds, and 1.1 at most.
+**Is it better?** Yes. On 1 January 2027, `npm run compare` ran the 30 moods from decision 9 through both: the word list passed 10 and AI passed 29. AI typically took 0.6 seconds, and 1.1 at most.
 
-**How far to trust that:** a vibe passes if one of its three strongest tags is one we expected and none is clearly wrong, which is a generous test. We wrote the expected tags ourselves, it was one run, and it checks the tags, not whether shoppers like the clothes. Edit `eval/vibes.json` to change the expected tags.
+**How far to trust that:** a mood passes if one of its three strongest tags is one we expected and none is clearly wrong, which is a generous test. We wrote the expected tags ourselves, it was one run, and it checks the tags, not whether shoppers like the clothes. Edit `eval/vibes.json` to change the expected tags.
 
 ## 12. A dress is a whole outfit
 It takes the place of a top and a bottom, so a look only needs a dress and a bag or scarf. Measurements must fit at the bust, waist and hips. This may hide loose dresses that would fit, which is better than suggesting one that won't.
