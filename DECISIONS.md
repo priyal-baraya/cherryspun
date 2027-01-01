@@ -6,16 +6,18 @@ Each known word points to tags such as `romantic` or `retro`, and pieces are ran
 **Limits:** it only knows the words we wrote, and it can't understand "not too formal". When it recognises nothing, the app says so and shows everything. Decision 11 covers how AI helps.
 
 ## 2. We never guess fabric
-A piece with no listed fabric is left out of results, because every search has a natural fibre minimum. Viscose, modal and lyocell don't count as natural, because they're made with chemical processing.
+A piece with no listed fabric is left out of results, and so is anything under 80% natural fibre, viscose, modal and lyocell combined. That rule is fixed for the whole site, so shoppers don't have to choose a percentage.
+
+Viscose, modal and lyocell aren't natural: they start as wood pulp and are made with chemicals. They're soft and breathable, so searches include them by default to give shoppers more to choose from, and a tick box turns them off. With the box unticked, pieces must be at least 80% natural fibre. Each label shows only the percentages. Polyester, nylon and acrylic never count. "Goes with it" suggestions stay at least 80% natural, so they suit shoppers who turned the others off.
 
 ## 3. Size is worked out per brand
 The same body can be an M in one brand and an L in another, so measurements are compared with each brand's own chart. A 0.2 inch allowance stops inch-to-cm rounding from changing someone's size.
 
 ## 4. The search lives in the page address
-`/feed?vibe=...&fibre=80&price=5000` makes a search shareable and keeps the back button working. Sizes and measurements are personal, so they never go in the address.
+`/feed?vibe=...&price=5000&viscose=yes` makes a search shareable and keeps the back button working. Sizes and measurements are personal, so they never go in the address.
 
 ## 5. Fabric is judged piece by piece, not brand by brand
-A brand that also sells polyester can still be on Cherryspun. Only its pieces that meet the fibre minimum appear. This gives shoppers more variety without weakening the promise, so we say "natural-fibre pieces", never "sustainable brands".
+A brand that also sells polyester can still be on Cherryspun. Only its pieces that meet the 80% rule appear. This gives shoppers more variety without weakening the promise, and we describe pieces by their fabric, never brands as "sustainable".
 
 ## 6. Every photo has the same 4:5 shape
 An earlier design staggered the heights. Equal photos keep names and prices lined up, show the best matches left to right, and suit brand photos better.
@@ -51,6 +53,6 @@ The AI returns the same tags and weights as the word list, so ranking works the 
 It takes the place of a top and a bottom, so a look only needs a dress and a bag or scarf. Measurements must fit at the bust, waist and hips. This may hide loose dresses that would fit, which is better than suggesting one that won't.
 
 ## 13. The import asks instead of guessing
-Shops describe fabric in many ways, so the import only trusts a percentage on the shop's own fabric line, and only if it adds up to 100. "Handloom cotton" with no number, or "100% modal silk", goes on a list of questions for the brand. It leaves out pieces under 60% natural, sets, sold-out pieces, and pieces whose lining is described as something like crepe or polyester. If the shop doesn't mention a lining, we don't know about it.
+Shops describe fabric in many ways, so the import only trusts a percentage on the shop's own fabric line, and only if it adds up to 100. "Handloom cotton" with no number, or "100% modal silk", goes on a list of questions for the brand. It leaves out pieces with under 80% natural fibre, viscose, modal and lyocell combined, sets, sold-out pieces, and pieces whose lining is described as something like crepe or polyester. If the shop doesn't mention a lining, we don't know about it.
 
 **Permission comes first.** The import won't run until the brand's permission is written down, and the site won't build while any brand is still waiting to approve its pieces.

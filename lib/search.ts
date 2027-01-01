@@ -1,15 +1,15 @@
-import { naturalPercent } from "./fibre";
+import { isAllowed, MINIMUM_PERCENT, naturalPercent } from "./fibre";
 import type { Piece } from "./types";
 import { describeProfile, readVibe, score, type VibeProfile } from "./vibe";
 
-export const FIBRE_OPTIONS = ["60", "80", "100"] as const;
 export const PRICE_OPTIONS = ["2500", "5000", "10000", "any"] as const;
 export const VIBE_MAX_LENGTH = 60;
 
 export type Query = {
   vibe: string;
-  fibre: (typeof FIBRE_OPTIONS)[number];
   price: (typeof PRICE_OPTIONS)[number];
+  /** Whether viscose, modal and lyocell count towards the minimum, or only natural fibres do. */
+  viscose: "yes" | "no";
 };
 
 type Params = Record<string, string | string[] | undefined>;
@@ -22,8 +22,8 @@ export function parseQuery(params: Params): Query {
   };
   return {
     vibe: one("vibe").replace(/\s+/g, " ").trim().slice(0, VIBE_MAX_LENGTH),
-    fibre: FIBRE_OPTIONS.find((o) => o === one("fibre")) ?? "80",
     price: PRICE_OPTIONS.find((o) => o === one("price")) ?? "5000",
+    viscose: one("viscose") === "no" ? "no" : "yes",
   };
 }
 
@@ -40,11 +40,12 @@ export type SearchResult = {
 
 export function search(catalogue: Piece[], query: Query, profile: VibeProfile = readVibe(query.vibe)): SearchResult {
   const maxPrice = query.price === "any" ? Infinity : Number(query.price);
-  const allowed = catalogue.filter((piece) => {
-    const natural = naturalPercent(piece);
-    // A piece with no listed fabric can't meet a minimum, so it stays out.
-    return natural !== null && natural >= Number(query.fibre) && piece.price <= maxPrice;
-  });
+  const allowed = catalogue.filter(
+    (piece) =>
+      isAllowed(piece) &&
+      (query.viscose === "yes" || naturalPercent(piece)! >= MINIMUM_PERCENT) &&
+      piece.price <= maxPrice,
+  );
 
   if (Object.keys(profile).length === 0) return { pieces: allowed, understood: false, reading: "" };
 

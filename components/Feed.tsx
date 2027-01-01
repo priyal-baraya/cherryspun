@@ -9,12 +9,13 @@ import { PIECES } from "@/lib/pieces";
 import { VIBE_MAX_LENGTH, type Query, type SearchResult } from "@/lib/search";
 import { useShopper } from "@/lib/shopper";
 import { MOODS } from "@/lib/vibe";
-import { FilterSelects } from "./FilterSelects";
 import { FitDialog } from "./FitDialog";
 import { Icon } from "./icons";
 import { PieceArt } from "./PieceArt";
 import { PieceCard } from "./PieceCard";
+import { PriceSelect } from "./PriceSelect";
 import { SEARCH_FORM_ID, SiteHeader } from "./SiteHeader";
+import { ViscoseToggle } from "./ViscoseToggle";
 
 const TABS = [
   { value: "all", label: "All" },
@@ -46,12 +47,11 @@ export function Feed({ query, result }: { query: Query; result: SearchResult }) 
   const notes: string[] = [];
   if (pairing) notes.push("Pieces that go with your picks.");
   else if (picked.length === 0 && result.understood) notes.push("Tap + on pieces you like to build an outfit.");
-  if (wanted.length === 0) notes.push("Nothing matches yet. Try a higher price or a lower fibre minimum.");
+  if (wanted.length === 0) notes.push("Nothing matches yet. Try a higher price or a different mood.");
   else if (shown.length === 0) notes.push("Nothing here in your size yet.");
   else if (hidden > 0) notes.push(`${hidden} ${hidden === 1 ? "piece" : "pieces"} hidden, not available in your size.`);
 
-  const fibreText = query.fibre === "100" ? "100% natural" : `At least ${query.fibre}% natural`;
-  const priceText = query.price === "any" ? "any price" : `up to ${rupees(Number(query.price))} each`;
+  const priceText = query.price === "any" ? "Any price" : `Up to ${rupees(Number(query.price))} each`;
   const fitText = !fit
     ? "Show only what fits me"
     : fit.mode === "body"
@@ -79,8 +79,8 @@ export function Feed({ query, result }: { query: Query; result: SearchResult }) 
           </div>
         )}
         <div className="row feed-summary">
-          <p className="small">{fibreText}, {priceText}</p>
-          <Link href={{ pathname: "/", query }} className="link small" aria-label="Change mood, fibre or price">Change</Link>
+          <p className="small">{priceText}</p>
+          <Link href={{ pathname: "/", query }} className="link small" aria-label="Change mood or price">Change</Link>
         </div>
 
         <div className="toolbar">
@@ -90,13 +90,14 @@ export function Feed({ query, result }: { query: Query; result: SearchResult }) 
             ))}
           </div>
           <div className="toolbar-filters">
-            <FilterSelects initial={query} selfExplaining form={SEARCH_FORM_ID} onChange={(e) => e.currentTarget.form?.requestSubmit()} />
+            <PriceSelect initial={query} form={SEARCH_FORM_ID} onChange={(e) => e.currentTarget.form?.requestSubmit()} />
           </div>
           <button type="button" className="fit-button" aria-haspopup="dialog" onClick={() => setFitOpen(true)}>
             <span><Icon name="ruler" /> {fitText}</span>
             <span className="underline">{fit ? "Edit" : "Add size"}</span>
           </button>
         </div>
+        <ViscoseToggle initial={query} form={SEARCH_FORM_ID} onChange={(e) => e.currentTarget.form?.requestSubmit()} />
 
         <p className="note" role="status">{notes.join(" ")}</p>
         <h2 className="visually-hidden">Pieces</h2>

@@ -73,8 +73,8 @@ export default function ForBrands() {
           <div>
             <h2 id="fabric-title" className="section-title">You don&apos;t have to be 100% natural</h2>
             <p className="lead">
-              We check each piece, not the whole brand. If you also sell polyester, we can still show your cotton, linen, silk, wool and
-              hemp. A piece needs at least 60% natural fibre to appear.
+              At least 80% of each piece must be natural fibre, viscose, modal or lyocell. It&apos;s fine if you sell polyester too. We just
+              won&apos;t show those pieces.
             </p>
             <FabricLabel piece={blend} />
           </div>

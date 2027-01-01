@@ -1,4 +1,4 @@
-import { naturalPercent } from "./fibre.ts";
+import { MINIMUM_PERCENT, naturalOrViscosePercent } from "./fibre.ts";
 import { TAGS, type Body, type Fibre, type Photo, type Piece, type PieceType, type Size, type Tag } from "./types.ts";
 import { readVibe } from "./vibe.ts";
 
@@ -31,7 +31,6 @@ export type ShopProduct = {
   images: { src: string; width: number; height: number }[];
 };
 
-const LOWEST_FIBRE_OPTION = 60;
 const SIZES_IN_ORDER: Size[] = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL", "5XL"];
 const SAME_SIZE: Record<string, Size> = { "2XS": "XXS", "2XL": "XXL", XXXL: "3XL", XXXXL: "4XL", XXXXXL: "5XL" };
 
@@ -186,8 +185,8 @@ export function toPiece(product: ShopProduct, brandId: string, file: BrandFile):
     ? Object.entries(set.fibres).map(([name, percent]) => ({ name: name.toLowerCase(), percent }))
     : readFibres(text);
   if (!fibres) return ask("What is the fabric, with percentages?");
-  const natural = naturalPercent({ fibres })!;
-  if (natural < LOWEST_FIBRE_OPTION) return leaveOut(`Only ${natural}% natural fibre`);
+  const counted = naturalOrViscosePercent({ fibres })!;
+  if (counted < MINIMUM_PERCENT) return leaveOut(`Only ${counted}% natural fibre, viscose, modal or lyocell`);
   const lining = unnaturalLining(text);
   if (lining) return leaveOut(`The lining is ${lining}`);
 

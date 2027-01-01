@@ -4,7 +4,8 @@ import Form from "next/form";
 import { useRef, useState } from "react";
 import { VIBE_MAX_LENGTH, type Query } from "@/lib/search";
 import { PROMISE } from "@/lib/site";
-import { FilterSelects } from "./FilterSelects";
+import { PriceSelect } from "./PriceSelect";
+import { ViscoseToggle } from "./ViscoseToggle";
 
 export function VibeForm({ initial }: { initial: Query }) {
   const [vibe, setVibe] = useState(initial.vibe);
@@ -56,8 +57,9 @@ export function VibeForm({ initial }: { initial: Query }) {
 
       <div className="options">
         <div className="home-filters">
-          <FilterSelects initial={initial} />
+          <PriceSelect initial={initial} />
         </div>
+        <ViscoseToggle initial={initial} />
         <button type="submit" className="button primary find">Find pieces</button>
       </div>
     </Form>

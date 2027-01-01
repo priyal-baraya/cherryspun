@@ -1,4 +1,4 @@
-import { naturalPercent } from "./fibre";
+import { MINIMUM_PERCENT, naturalPercent } from "./fibre";
 import type { Piece, PieceType } from "./types";
 
 /** What an outfit still needs. A dress takes the place of a top and a bottom. */
@@ -21,7 +21,7 @@ export function goesWith(
   piece: Piece,
   catalogue: Piece[],
   wanted: PieceType[] = missingTypes([piece.type]),
-  minimumNatural = 80,
+  minimumNatural = MINIMUM_PERCENT,
 ): Piece[] {
   const shared = (other: Piece) =>
     other.tags.filter((tag) => piece.tags.includes(tag)).length / Math.sqrt(other.tags.length);

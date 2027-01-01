@@ -2,7 +2,7 @@
 
 Cute fits, natural fabrics.
 
-Type a mood ("70s Bombay, record shop date") and get a feed of natural-fibre pieces that match it, filtered by price and by your size in each brand.
+Type a mood ("70s Bombay, record shop date") and get a feed of pieces that match it, filtered by price and your size in each brand. Every piece is at least 80% natural fibre, viscose, modal or lyocell, and one tick box turns the last three off.
 
 **Status:** first working version, using made-up sample pieces.
 
@@ -10,7 +10,7 @@ Type a mood ("70s Bombay, record shop date") and get a feed of natural-fibre pie
 
 Searching "Lana Del Rey":
 
-![Search results for "Lana Del Rey", read as moody, retro and romantic, with fibre, price and size filters](docs/vibe-search.png)
+![Search results for "Lana Del Rey", read as moody, retro and black, with price and size filters](docs/vibe-search.png)
 
 ## Run it
 
@@ -57,9 +57,9 @@ Brand files stay out of Git. `data/imported.json` doesn't, so don't commit it un
 | `lib/vibe.ts` | The word list: turns a mood into tags and scores each piece |
 | `lib/vibe-ai.ts` | Asks AI about moods the word list doesn't fully know |
 | `eval/` | 30 test moods that compare the word list with AI |
-| `lib/search.ts` | Applies the fibre and price limits, then ranks by mood |
+| `lib/search.ts` | Applies the price limit and fabric choice, then ranks by mood |
 | `lib/fit.ts` | Works out your size from each brand's chart |
-| `lib/fibre.ts` | Adds up the natural fibre in a piece |
+| `lib/fibre.ts` | Adds up the fibres in a piece and applies the 80% rule |
 | `lib/pieces.ts` | The sample catalogue, plus any imported pieces |
 | `lib/brands.ts` | Brand names and size charts |
 | `lib/shopify.ts` | Turns a shop's products into pieces, or says why not |

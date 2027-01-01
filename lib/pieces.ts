@@ -1,4 +1,5 @@
 import imported from "../data/imported.json";
+import { isAllowed } from "./fibre";
 import type { Piece } from "./types";
 
 // Sample pieces for building and testing. Brands, prices, fabrics and stock are
@@ -221,7 +222,34 @@ const SAMPLES: Piece[] = [
     tags: ["cosy", "cream", "crisp"],
     art: { kind: "dress", main: "#DCCBAE", shade: "#BBA684", detail: "#5E4A30" },
   },
+  {
+    id: "black-modal-tee", name: "Modal tee", brand: "B", type: "top", price: 1600,
+    fibres: [{ name: "modal", percent: 95 }, { name: "elastane", percent: 5 }], sizes: ["XS", "S", "M", "L", "XL"],
+    tags: ["casual", "moody", "black", "y2k"],
+    art: { kind: "tee", plain: true, main: "#2A2529", shade: "#151215", detail: "#CFA9BC" },
+  },
+  {
+    id: "wine-viscose-dress", name: "Viscose day dress", brand: "C", type: "dress", price: 3200,
+    fibres: [{ name: "viscose", percent: 100 }], sizes: ["S", "M", "L", "XL"],
+    tags: ["romantic", "retro", "evening", "red"],
+    art: { kind: "dress", main: "#7A2238", shade: "#571527", detail: "#EBD3C0" },
+  },
+  {
+    id: "sage-lyocell-trousers", name: "Lyocell trousers", brand: "A", type: "bottom", price: 3700,
+    fibres: [{ name: "lyocell", percent: 70 }, { name: "linen", percent: 30 }], sizes: ["XS", "S", "M", "L"],
+    tags: ["breezy", "crisp", "green", "casual"],
+    art: { kind: "trousers", main: "#8E9C7C", shade: "#717F61", detail: "#2B161F" },
+  },
+  {
+    id: "rose-viscose-scarf", name: "Printed viscose scarf", brand: "C", type: "extra", price: 950,
+    fibres: [{ name: "viscose", percent: 100 }], sizes: [],
+    tags: ["romantic", "playful", "pink", "festive"],
+    art: { kind: "scarf", main: "#D98FA6", shade: "#B96C85", detail: "#FFF3EC" },
+  },
 ];
 
-/** Every piece on the site: the samples, then any added by the import tool. */
-export const PIECES: Piece[] = [...SAMPLES, ...(imported.pieces as unknown as Piece[])];
+/** Everything we know about, including samples that break the fabric rule, which the tests use. */
+export const ALL_PIECES: Piece[] = [...SAMPLES, ...(imported.pieces as unknown as Piece[])];
+
+/** Every piece on the site. */
+export const PIECES: Piece[] = ALL_PIECES.filter(isAllowed);

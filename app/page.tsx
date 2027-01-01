@@ -53,8 +53,7 @@ export default function Home({ searchParams }: Props) {
         <div>
           <h2 id="fabric-title" className="section-title">Every piece shows its fabric</h2>
           <FabricLabel piece={example} />
-          <p>You choose the least natural fibre you&apos;ll accept: 60, 80 or 100%. Cotton, linen, silk, wool and hemp count. Viscose and modal don&apos;t.</p>
-          <p>We check each piece, not the brand. If a brand doesn&apos;t list the fabric, we leave the piece out.</p>
+          <p>At least 80% of every piece is natural fibre, viscose, modal or lyocell.</p>
         </div>
       </section>
       <SiteFooter />

@@ -81,7 +81,10 @@ describe("turning a product into a piece", () => {
     expect(reason(product({ title: "Plain Dress" }), { tags: [] })).toMatch(/^ask: Which feelings/);
   });
   it("leaves out what the site shouldn't show", () => {
-    expect(reason(withText("Shell: 100% Polyester"))).toBe("left out: Only 0% natural fibre");
+    expect(reason(withText("Shell: 100% Polyester"))).toBe("left out: Only 0% natural fibre, viscose, modal or lyocell");
+    expect(reason(withText("Shell: 70% Cotton, 30% Polyester"))).toMatch(/^left out: Only 70%/);
+    expect(run(withText("Shell: 80% Cotton, 20% Polyester")).kind).toBe("added");
+    expect(run(withText("Shell: 100% Modal"))).toMatchObject({ kind: "added", piece: { fibres: [{ name: "modal", percent: 100 }] } });
     expect(reason(withText("Shell: 100% Cotton<br>Lining: Crepe"))).toBe("left out: The lining is crepe");
     expect(reason(product({ title: "Lime Co-ord Set" }))).toMatch(/^left out: Sold as a set/);
     expect(reason(product({ title: "Gift Card" }))).toBe("left out: Gift card");
