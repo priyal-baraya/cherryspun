@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { convert, fits, parseBody, sizeFor, type Fit } from "./fit";
+import { convert, fits, parseBody, sizeFor, sizeLimits, sizeRange, type Fit } from "./fit";
 import { PIECES } from "./pieces";
 
 const piece = (id: string) => PIECES.find((p) => p.id === id)!;
@@ -26,6 +26,19 @@ describe("sizing", () => {
   });
   it("only filters the half you gave a size for", () => {
     expect(fits(piece("light-flared-jeans"), { mode: "size", top: "XL", bottom: null })).toBe(true);
+  });
+  it("checks bust, waist and hips for a dress", () => {
+    const dress = piece("sky-linen-sundress");
+    expect(sizeFor(dress, body("34", "28", "37"))).toBe("S");
+    expect(sizeFor(dress, body("34", "28", "41"))).toBe("L");
+    expect(sizeFor(dress, body("38", "28", "37"))).toBe("L");
+    expect(sizeLimits(dress, "S", "in")).toBe("a bust up to 34 in, a waist up to 28 in and hips up to 37 in");
+    expect(fits(piece("pink-cotton-mini"), { mode: "size", top: "L", bottom: "S" })).toBe(false);
+  });
+  it("doesn't hide a sold-out size in the middle", () => {
+    expect(sizeRange(piece("white-linen-shirt"))).toBe("S to L");
+    expect(sizeRange(piece("plum-ribbed-tee"))).toBe("XS, S, L, XL");
+    expect(sizeRange({ ...piece("white-linen-shirt"), sizes: ["M"] })).toBe("M only");
   });
   it("never filters one-size pieces", () => {
     expect(fits(piece("crochet-bag"), body("58", "58", "58"))).toBe(true);

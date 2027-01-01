@@ -1,7 +1,8 @@
-import type { ArtKind, Piece } from "@/lib/types";
+import Image from "next/image";
+import type { Art, ArtKind, Piece } from "@/lib/types";
 
 // Drawings that stand in for brand photos. Each takes its colours from the piece.
-type Colours = Omit<Piece["art"], "kind">;
+type Colours = Omit<Art, "kind">;
 type Drawing = {
   viewBox: string;
   draw: (c: Colours) => React.ReactNode;
@@ -124,14 +125,38 @@ const DRAWINGS: Record<ArtKind, Drawing> = {
       </>
     ),
   },
+  dress: {
+    viewBox: "0 0 200 300",
+    draw: (c) => (
+      <>
+        <path d="M71 48 L79 8 M129 48 L121 8" fill="none" stroke={c.main} strokeWidth="6" />
+        <path d="M68 44 C78 54 92 56 100 48 C108 56 122 54 132 44 C136 66 134 92 128 112 C146 170 164 232 174 284 C130 298 70 298 26 284 C36 232 54 170 72 112 C66 92 64 66 68 44 Z" fill={c.main} />
+        <path d="M84 115 C80 180 66 240 56 291 L75 294 C84 240 90 180 90 116 Z M116 115 C120 180 134 240 144 291 L125 294 C116 240 110 180 110 116 Z M68 44 C66 66 66 92 72 112 L78 114 C73 92 72 70 74 49 Z M132 44 C134 66 134 92 128 112 L122 114 C127 92 128 70 126 49 Z" fill={c.shade} />
+        <path d="M72 112 C90 118 110 118 128 112 M29 274 C72 287 128 287 171 274" fill="none" stroke={c.detail} strokeWidth="1.8" />
+      </>
+    ),
+  },
 };
 
-export function PieceArt({ art }: { art: Piece["art"] }) {
-  const { viewBox, draw } = DRAWINGS[art.kind];
+type Props = {
+  piece: Piece;
+  /** Describes the photo. Leave out where the piece's name is right beside it. */
+  alt?: string;
+  /** How wide the photo appears, so phones don't load desktop sizes. */
+  sizes?: string;
+};
+
+/** The brand's photo, or a drawing for a sample piece. */
+export function PieceArt({ piece, alt = "", sizes = "(min-width: 960px) 25vw, 50vw" }: Props) {
+  if (piece.photo) {
+    const { src, width, height } = piece.photo;
+    return <div className="art"><Image src={src} alt={alt} width={width} height={height} sizes={sizes} /></div>;
+  }
+  const { viewBox, draw } = DRAWINGS[piece.art.kind];
   return (
     <div className="art">
       <svg aria-hidden="true" viewBox={viewBox}>
-        {draw(art)}
+        {draw(piece.art)}
       </svg>
     </div>
   );

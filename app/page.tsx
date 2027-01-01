@@ -19,7 +19,7 @@ const piece = (id: string) => {
 
 // A mix of colours and shapes for the first screen.
 const WINDOW = [
-  "cherry-slip-skirt", "sky-poplin-shirt", "indigo-flared-jeans",
+  "cherry-slip-dress", "sky-poplin-shirt", "indigo-flared-jeans",
   "pink-baby-tee", "crochet-bag", "olive-linen-waistcoat",
 ].map(piece);
 
@@ -41,7 +41,7 @@ export default function Home({ searchParams }: Props) {
         </main>
         <ul className="window">
           {WINDOW.map((p) => (
-            <li key={p.id}><Link href={`/piece/${p.id}`} aria-label={p.name}><PieceArt art={p.art} /></Link></li>
+            <li key={p.id}><Link href={`/piece/${p.id}`} aria-label={p.name}><PieceArt piece={p} /></Link></li>
           ))}
         </ul>
       </div>
@@ -49,7 +49,7 @@ export default function Home({ searchParams }: Props) {
       <VibeBoards />
 
       <section className="fabric" aria-labelledby="fabric-title">
-        <Link href={`/piece/${example.id}`} aria-label={example.name}><PieceArt art={example.art} /></Link>
+        <Link href={`/piece/${example.id}`} aria-label={example.name}><PieceArt piece={example} /></Link>
         <div>
           <h2 id="fabric-title" className="section-title">Every piece shows its fabric</h2>
           <FabricLabel piece={example} />

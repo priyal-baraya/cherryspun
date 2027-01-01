@@ -1,21 +1,13 @@
-import type { BrandId, Piece, Size } from "./types";
+import { BRANDS } from "./brands";
+import type { Body, Piece, Size } from "./types";
 
-/** Bust, waist and hips, always in inches. */
-export type Body = [bust: number, waist: number, hips: number];
-
+/** In size mode, top is the shopper's size in tops and dresses. */
 export type Fit =
   | { mode: "size"; top: Size | null; bottom: Size | null }
   | { mode: "body"; body: Body };
 
-export const SIZES: Size[] = ["XS", "S", "M", "L", "XL"];
+export const SIZES: Size[] = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL", "5XL"];
 export const CM_PER_INCH = 2.54;
-
-// Made-up sample charts: the largest body measurement each size fits, in inches.
-const CHART: Record<BrandId, Partial<Record<Size, Body>>> = {
-  A: { XS: [32, 26, 35], S: [34, 28, 37], M: [36, 30, 39], L: [38, 32, 41], XL: [40, 34, 43] },
-  B: { XS: [31, 25, 34], S: [33, 27, 36], M: [35, 29, 38], L: [37, 31, 40], XL: [39, 33, 42] },
-  C: { S: [35, 28, 38], M: [38, 31, 41], L: [41, 34, 44], XL: [44, 37, 47] },
-};
 
 // Converting between inches and cm rounds numbers slightly. Without this
 // allowance, 36 in typed as 91.5 cm would jump up a whole size.
@@ -27,27 +19,40 @@ const ROUNDING_ALLOWANCE = 0.2;
  */
 export function sizeFor(piece: Piece, fit: Fit | null): Size | null | undefined {
   if (!fit || piece.type === "extra") return undefined;
-  if (fit.mode === "size") return (piece.type === "top" ? fit.top : fit.bottom) ?? undefined;
+  if (fit.mode === "size") return (piece.type === "bottom" ? fit.bottom : fit.top) ?? undefined;
 
   const [bust, waist, hips] = fit.body.map((n) => n - ROUNDING_ALLOWANCE);
-  const chart = CHART[piece.brand];
+  const { chart } = BRANDS[piece.brand];
   return (
     SIZES.find((size) => {
       const max = chart[size];
       if (!max) return false;
-      return piece.type === "top" ? bust <= max[0] : waist <= max[1] && hips <= max[2];
+      const upper = bust <= max[0];
+      const lower = waist <= max[1] && hips <= max[2];
+      return piece.type === "dress" ? upper && lower : piece.type === "top" ? upper : lower;
     }) ?? null
   );
 }
 
 /** What a size fits in this piece's brand, in the shopper's unit. */
 export function sizeLimits(piece: Piece, size: Size, unit: "in" | "cm"): string | null {
-  const max = CHART[piece.brand][size];
+  const max = BRANDS[piece.brand].chart[size];
   if (!max) return null;
   const show = (inches: number) => `${unit === "cm" ? convert(String(inches), "cm") : inches} ${unit}`;
-  return piece.type === "top"
-    ? `a bust up to ${show(max[0])}`
-    : `a waist up to ${show(max[1])} and hips up to ${show(max[2])}`;
+  const bust = `a bust up to ${show(max[0])}`;
+  const waist = `a waist up to ${show(max[1])}`;
+  const hips = `hips up to ${show(max[2])}`;
+  if (piece.type === "top") return bust;
+  return piece.type === "dress" ? `${bust}, ${waist} and ${hips}` : `${waist} and ${hips}`;
+}
+
+/** The sizes in stock, such as "S to L", or "S, L" when one between them is sold out. */
+export function sizeRange(piece: Piece): string {
+  const { sizes } = piece;
+  if (sizes.length === 1) return `${sizes[0]} only`;
+  const made = SIZES.filter((size) => BRANDS[piece.brand].chart[size]);
+  const unbroken = made.indexOf(sizes.at(-1)!) - made.indexOf(sizes[0]) === sizes.length - 1;
+  return unbroken ? `${sizes[0]} to ${sizes.at(-1)}` : sizes.join(", ");
 }
 
 /** True when the piece is in stock in the shopper's size, or no size applies. */

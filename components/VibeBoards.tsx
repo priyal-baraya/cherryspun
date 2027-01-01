@@ -18,7 +18,7 @@ export function VibeBoards() {
             <li key={vibe}>
               <Link href={{ pathname: "/feed", query }} className="board">
                 <span className="board-photos">
-                  {pieces.slice(0, 3).map((piece) => <PieceArt key={piece.id} art={piece.art} />)}
+                  {pieces.slice(0, 3).map((piece) => <PieceArt key={piece.id} piece={piece} />)}
                 </span>
                 <span className="board-name">{vibe}</span>
                 <span>{pieces.length} pieces from {rupees(Math.min(...pieces.map((p) => p.price)))}</span>

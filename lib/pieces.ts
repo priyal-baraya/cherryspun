@@ -1,8 +1,9 @@
+import imported from "../data/imported.json";
 import type { Piece } from "./types";
 
 // Sample pieces for building and testing. Brands, prices, fabrics and stock are
 // all made up, and the drawings stand in for brand photos.
-export const PIECES: Piece[] = [
+const SAMPLES: Piece[] = [
   {
     id: "white-linen-shirt", name: "Linen shirt", brand: "A", type: "top", price: 3200,
     fibres: [{ name: "linen", percent: 100 }], sizes: ["S", "M", "L"],
@@ -190,4 +191,37 @@ export const PIECES: Piece[] = [
     tags: ["cosy", "brown", "retro"],
     art: { kind: "trousers", main: "#9A6A43", shade: "#7B5233", detail: "#2B161F" },
   },
+  {
+    id: "cherry-slip-dress", name: "Silk slip dress", brand: "A", type: "dress", price: 4900,
+    fibres: [{ name: "silk", percent: 100 }], sizes: ["XS", "S", "M", "L"],
+    tags: ["evening", "romantic", "moody", "red"],
+    art: { kind: "dress", main: "#8A1730", shade: "#650F22", detail: "#F0D9DC" },
+  },
+  {
+    id: "sky-linen-sundress", name: "Linen sundress", brand: "A", type: "dress", price: 3900,
+    fibres: [{ name: "linen", percent: 100 }], sizes: ["XS", "S", "M", "L", "XL"],
+    tags: ["breezy", "blue", "casual", "romantic"],
+    art: { kind: "dress", main: "#AFC6DC", shade: "#8BA7C2", detail: "#FFFFFF" },
+  },
+  {
+    id: "pink-cotton-mini", name: "Halter mini dress", brand: "B", type: "dress", price: 2400,
+    fibres: [{ name: "cotton", percent: 97 }, { name: "elastane", percent: 3 }], sizes: ["XS", "S", "M"],
+    tags: ["y2k", "playful", "pink"],
+    art: { kind: "dress", main: "#F2A9C4", shade: "#D9819F", detail: "#7A2C4B" },
+  },
+  {
+    id: "rust-handloom-midi", name: "Handloom midi dress", brand: "C", type: "dress", price: 3600,
+    fibres: [{ name: "cotton", percent: 100 }], sizes: ["S", "M", "L", "XL"],
+    tags: ["retro", "earthy", "brown"],
+    art: { kind: "dress", main: "#A9572F", shade: "#85421F", detail: "#F3DFC4" },
+  },
+  {
+    id: "oat-knit-dress", name: "Knitted wool dress", brand: "C", type: "dress", price: 4800,
+    fibres: [{ name: "wool", percent: 90 }, { name: "nylon", percent: 10 }], sizes: ["S", "M", "L"],
+    tags: ["cosy", "cream", "crisp"],
+    art: { kind: "dress", main: "#DCCBAE", shade: "#BBA684", detail: "#5E4A30" },
+  },
 ];
+
+/** Every piece on the site: the samples, then any added by the import tool. */
+export const PIECES: Piece[] = [...SAMPLES, ...(imported.pieces as unknown as Piece[])];

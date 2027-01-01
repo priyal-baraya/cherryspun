@@ -62,7 +62,7 @@ export function FitDialog({ onClose }: { onClose: () => void }) {
         {form.mode === "size" ? (
           (["top", "bottom"] as const).map((half) => (
             <fieldset key={half}>
-              <legend>{half === "top" ? "Tops" : "Bottoms"}</legend>
+              <legend>{half === "top" ? "Tops and dresses" : "Bottoms"}</legend>
               <div className="sizes">
                 {SIZES.map((size) => (
                   <button

@@ -30,7 +30,7 @@ describe("search", () => {
     const { pieces, understood } = ask(vibe);
     expect(understood).toBe(true);
     expect(pieces.length).toBeGreaterThanOrEqual(6);
-    expect(new Set(pieces.map((p) => p.type))).toEqual(new Set(["top", "bottom", "extra"]));
+    expect(new Set(pieces.map((p) => p.type))).toEqual(new Set(["dress", "top", "bottom", "extra"]));
   });
   it("gives different vibes different top picks", () => {
     expect(new Set(STARTERS.map((v) => ids(v)[0])).size).toBe(STARTERS.length);

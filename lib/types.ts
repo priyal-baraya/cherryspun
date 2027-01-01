@@ -1,7 +1,6 @@
-export type PieceType = "top" | "bottom" | "extra";
-export type Size = "XS" | "S" | "M" | "L" | "XL";
-export type BrandId = "A" | "B" | "C";
-export type ArtKind = "shirt" | "bag" | "trousers" | "vest" | "jeans" | "scarf" | "tee" | "skirt";
+export type PieceType = "dress" | "top" | "bottom" | "extra";
+export type Size = "XXS" | "XS" | "S" | "M" | "L" | "XL" | "XXL" | "3XL" | "4XL" | "5XL";
+export type ArtKind = "shirt" | "bag" | "trousers" | "vest" | "jeans" | "scarf" | "tee" | "skirt" | "dress";
 
 export const TAGS = [
   // feelings and occasions
@@ -14,10 +13,24 @@ export type Tag = (typeof TAGS)[number];
 
 export type Fibre = { name: string; percent: number };
 
+/** Bust, waist and hips, always in inches. */
+export type Body = [bust: number, waist: number, hips: number];
+
+export type Brand = {
+  name: string;
+  /** The largest body measurement each size fits. */
+  chart: Partial<Record<Size, Body>>;
+};
+
+/** A drawing that stands in for a photo. plain leaves off the star on a tee. */
+export type Art = { kind: ArtKind; plain?: boolean; main: string; shade: string; detail: string };
+export type Photo = { src: string; width: number; height: number };
+
 export type Piece = {
   id: string;
   name: string;
-  brand: BrandId;
+  /** A key in BRANDS. */
+  brand: string;
   type: PieceType;
   price: number;
   /** null means the brand doesn't list the fabric. We never guess. */
@@ -27,6 +40,4 @@ export type Piece = {
   tags: Tag[];
   /** The piece on the brand's own site. Sample pieces don't have one. */
   url?: string;
-  /** plain leaves off the star on a tee. */
-  art: { kind: ArtKind; plain?: boolean; main: string; shade: string; detail: string };
-};
+} & ({ art: Art; photo?: undefined } | { photo: Photo; art?: undefined });

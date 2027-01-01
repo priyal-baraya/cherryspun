@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { BRANDS } from "@/lib/brands";
 import { sizeFor, sizeLimits, SIZES } from "@/lib/fit";
 import { rupees } from "@/lib/format";
 import { useShopper } from "@/lib/shopper";
@@ -17,7 +18,7 @@ export function PieceDetail({ piece, pairs }: { piece: Piece; pairs: Piece[] }) 
   const [chosen, setChosen] = useState<Size | null>(null);
   const [fitOpen, setFitOpen] = useState(false);
 
-  const brand = `Brand ${piece.brand}`;
+  const { name: brand, chart } = BRANDS[piece.brand];
   const match = sizeFor(piece, fit);
   const size = chosen ?? (match && piece.sizes.includes(match) ? match : null);
   const limits = size && sizeLimits(piece, size, form.unit);
@@ -38,7 +39,7 @@ export function PieceDetail({ piece, pairs }: { piece: Piece; pairs: Piece[] }) 
       </Link>
 
       <div className="piece-top">
-        <PieceArt art={piece.art} />
+        <PieceArt piece={piece} alt={piece.name} sizes="(min-width: 960px) 55vw, 100vw" />
         <div className="piece-info">
           <div>
             <h1 className="title">{piece.name}</h1>
@@ -59,7 +60,7 @@ export function PieceDetail({ piece, pairs }: { piece: Piece; pairs: Piece[] }) 
                 </button>
               </div>
               <div className="sizes">
-                {SIZES.map((s) => (
+                {SIZES.filter((s) => chart[s]).map((s) => (
                   <button key={s} type="button" className="choice" aria-pressed={size === s} disabled={!piece.sizes.includes(s)} onClick={() => setChosen(s)}>
                     {s}
                   </button>

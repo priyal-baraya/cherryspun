@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useState } from "react";
 import { fits } from "@/lib/fit";
 import { rupees } from "@/lib/format";
+import { missingTypes } from "@/lib/pairing";
 import { PIECES } from "@/lib/pieces";
 import { VIBE_MAX_LENGTH, type Query, type SearchResult } from "@/lib/search";
 import { useShopper } from "@/lib/shopper";
-import type { PieceType } from "@/lib/types";
 import { MOODS } from "@/lib/vibe";
 import { FilterSelects } from "./FilterSelects";
 import { FitDialog } from "./FitDialog";
@@ -18,12 +18,11 @@ import { SEARCH_FORM_ID, SiteHeader } from "./SiteHeader";
 
 const TABS = [
   { value: "all", label: "All" },
+  { value: "dress", label: "Dresses" },
   { value: "top", label: "Tops" },
   { value: "bottom", label: "Bottoms" },
   { value: "extra", label: "Extras" },
 ] as const;
-
-const TYPES: PieceType[] = ["top", "bottom", "extra"];
 
 /** Adds a feeling to a vibe, trimming the vibe if both wouldn't fit. */
 const withMood = (vibe: string, mood: string) => `${vibe.slice(0, VIBE_MAX_LENGTH - mood.length - 2).trim()}, ${mood}`;
@@ -35,12 +34,12 @@ export function Feed({ query, result }: { query: Query; result: SearchResult }) 
 
   // Picks can come from an earlier vibe, so look them up in the full catalogue.
   const picked = PIECES.filter((p) => picks.includes(p.id));
-  const pickedTypes = new Set(picked.map((p) => p.type));
-  const complete = TYPES.every((t) => pickedTypes.has(t));
+  const missing = missingTypes(picked.map((p) => p.type));
+  const complete = missing.length === 0;
   const pairing = view === "pair" && picked.length > 0 && !complete;
   const tab = view === "pair" && !pairing ? "all" : view;
 
-  const wanted = result.pieces.filter((p) => (pairing ? !pickedTypes.has(p.type) : tab === "all" || p.type === tab));
+  const wanted = result.pieces.filter((p) => (pairing ? missing.includes(p.type) : tab === "all" || p.type === tab));
   const shown = wanted.filter((p) => fits(p, fit));
   const hidden = wanted.length - shown.length;
 
@@ -117,7 +116,7 @@ export function Feed({ query, result }: { query: Query; result: SearchResult }) 
 
       <aside className="look-bar" aria-label="Your look" data-empty={picked.length === 0}>
         <div className="look-thumbs">
-          {picked.map((p) => <PieceArt key={p.id} art={p.art} />)}
+          {picked.map((p) => <PieceArt key={p.id} piece={p} />)}
         </div>
         <p aria-live="polite">
           <strong>{rupees(picked.reduce((sum, p) => sum + p.price, 0))}</strong>

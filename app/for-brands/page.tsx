@@ -45,7 +45,7 @@ export default function ForBrands() {
             )}
           </div>
           <div className="brands-example">
-            <PieceArt art={example.art} />
+            <PieceArt piece={example} />
             <FabricLabel piece={example} />
           </div>
         </section>

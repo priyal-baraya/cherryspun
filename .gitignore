@@ -44,3 +44,7 @@ next-env.d.ts
 # private notes, kept on this computer only
 OUTREACH-PLAN.md
 outreach-tracker.csv
+
+# brand files hold notes about private conversations
+/brands/*
+!/brands/example.json

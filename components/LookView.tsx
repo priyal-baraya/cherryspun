@@ -4,13 +4,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { rupees } from "@/lib/format";
-import { goesWith } from "@/lib/pairing";
+import { goesWith, missingTypes } from "@/lib/pairing";
 import { PIECES } from "@/lib/pieces";
 import { useShopper } from "@/lib/shopper";
 import type { PieceType } from "@/lib/types";
 import { PieceCard } from "./PieceCard";
 
-const MISSING: Record<PieceType, string> = { top: "a top", bottom: "a bottom", extra: "a bag or scarf" };
+/** Such as "a bottom and a bag or scarf". */
+function needs(missing: PieceType[]): string {
+  if (missing.includes("dress")) return "a dress, or a top and a bottom";
+  const names = { dress: "a dress", top: "a top", bottom: "a bottom", extra: "a bag or scarf" };
+  return missing.map((type) => names[type]).join(" and ");
+}
 
 /** The shopper's own look, or one a friend sent them as a link. */
 export function LookView({ sharedIds }: { sharedIds: string[] }) {
@@ -23,9 +28,9 @@ export function LookView({ sharedIds }: { sharedIds: string[] }) {
   const pieces = isShared ? shared : PIECES.filter((p) => picks.includes(p.id));
   const total = rupees(pieces.reduce((sum, p) => sum + p.price, 0));
 
-  const missing = (Object.keys(MISSING) as PieceType[]).filter((type) => !pieces.some((p) => p.type === type));
+  const missing = missingTypes(pieces.map((p) => p.type));
   const newest = PIECES.find((p) => p.id === picks.at(-1));
-  const ideas = !isShared && newest ? goesWith(newest, PIECES).filter((p) => missing.includes(p.type)) : [];
+  const ideas = !isShared && newest ? goesWith(newest, PIECES, missing) : [];
 
   async function share() {
     const url = `${location.origin}/look?pieces=${pieces.map((p) => p.id).join(",")}`;
@@ -83,7 +88,7 @@ export function LookView({ sharedIds }: { sharedIds: string[] }) {
 
       {ideas.length > 0 && (
         <section aria-labelledby="ideas-title">
-          <h2 id="ideas-title" className="section-title">Still needs {missing.map((type) => MISSING[type]).join(" and ")}</h2>
+          <h2 id="ideas-title" className="section-title">Still needs {needs(missing)}</h2>
           <div className="grid">{ideas.map(card)}</div>
         </section>
       )}

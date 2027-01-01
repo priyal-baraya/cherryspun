@@ -46,3 +46,11 @@ The AI returns the same tags and weights as the word list, so ranking works the 
 **Is it better?** Yes. On 1 January 2027, `npm run compare` ran the 30 vibes from decision 9 through both: the word list passed 10 and AI passed 29. AI typically took 0.6 seconds, and 1.1 at most.
 
 **How far to trust that:** a vibe passes if one of its three strongest tags is one we expected and none is clearly wrong, which is a generous test. We wrote the expected tags ourselves, it was one run, and it checks the tags, not whether shoppers like the clothes. Edit `eval/vibes.json` to change the expected tags.
+
+## 12. A dress is a whole outfit
+It takes the place of a top and a bottom, so a look only needs a dress and a bag or scarf. Measurements must fit at the bust, waist and hips. This may hide loose dresses that would fit, which is better than suggesting one that won't.
+
+## 13. The import asks instead of guessing
+Shops describe fabric in many ways, so the import only trusts a percentage on the shop's own fabric line, and only if it adds up to 100. "Handloom cotton" with no number, or "100% modal silk", goes on a list of questions for the brand. It leaves out pieces under 60% natural, sets, sold-out pieces, and pieces whose lining is described as something like crepe or polyester. If the shop doesn't mention a lining, we don't know about it.
+
+**Permission comes first.** The import won't run until the brand's permission is written down, and the site won't build while any brand is still waiting to approve its pieces.
